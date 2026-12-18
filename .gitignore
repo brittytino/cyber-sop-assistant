@@ -70,3 +70,7 @@ data/raw_pdfs/
 # Misc
 npm-debug.log*
 yarn-error.log*
+
+# Local data and logs
+*.db
+test_output.txt
