@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle, AlertTriangle, XCircle, RefreshCw, ChevronRight, LayoutGrid } from 'lucide-react';
+import { CheckCircle, AlertTriangle, XCircle, RefreshCw, LayoutGrid } from 'lucide-react';
 
 interface FeedbackCardProps {
     result: {
@@ -13,7 +13,7 @@ interface FeedbackCardProps {
     onReset: () => void;
 }
 
-const FeedbackCard: React.FC<FeedbackCardProps> = ({ result, onRetry, onNext, onReset }) => {
+const FeedbackCard: React.FC<FeedbackCardProps> = ({ result, onRetry, onReset }) => {
 
     const getStatusStyle = (status: string) => {
         switch (status.toLowerCase()) {

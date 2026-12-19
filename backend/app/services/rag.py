@@ -7,6 +7,7 @@ from typing import List, Dict
 from ..config import settings
 from .embedding_client import embed_text
 from .llm_client import generate_response
+import json
 import logging
 import os
 
@@ -241,7 +242,6 @@ def answer_query_stream(user_message: str, language: str = "English", extra_cont
             })
             
         # Yield chat_id first for continuity
-        import json
         if chat_id:
             yield json.dumps({"type": "meta", "chat_id": chat_id}) + "\n"
 

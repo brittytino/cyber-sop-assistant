@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     LLM_ENDPOINT: str = "http://localhost:11434"
     LLM_MODEL: str = "mistral:instruct"
     
+    # Secret used to sign login tokens. Set a long random value in production.
+    # If empty, a random per-process secret is generated (tokens stop working on restart).
+    JWT_SECRET_KEY: str = ""
+
     # Groq Configuration for Transcription
     GROQ_API_KEY: str
 

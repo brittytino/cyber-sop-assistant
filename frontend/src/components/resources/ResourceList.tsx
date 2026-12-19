@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { resourcesAPI, Resource } from '../../api/client';
-import { ExternalLink, Shield, Phone, Globe, BookOpen, AlertTriangle } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ExternalLink, Shield, Phone, Globe, AlertTriangle } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const ResourceList: React.FC = () => {
   const [resources, setResources] = useState<Resource[]>([]);
