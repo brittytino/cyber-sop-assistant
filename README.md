@@ -342,3 +342,25 @@ For issues:
 <!-- updated on 2025-12-24 -->
 
 <!-- updated on 2025-12-25 -->
+
+## Tests and evaluation
+
+```bash
+cd backend
+pip install pytest httpx            # plus the packages in requirements.txt
+python -m pytest                    # 42 hermetic tests: no database, model download or network
+```
+
+The tests cover prompt construction (scope guard, language rules, OCR persona), retrieval and its failure modes, the streaming protocol, auth (hashing, tokens, signup/login) and text chunking. Two of them are regression tests for bugs found while writing them: a hard-coded JWT signing key and an `UnboundLocalError` in the stream error path.
+
+### Measuring retrieval quality
+
+`backend/eval` scores how well the index answers real questions (hit@k, MRR, precision@k, latency) and can fail a build if quality drops:
+
+```bash
+cd backend
+cp eval/questions.example.jsonl eval/questions.jsonl   # then replace with 30-50 labelled questions
+python -m eval.run_eval --questions eval/questions.jsonl --k 5 --out eval/report.json --min-hit-rate 0.8
+```
+
+No benchmark numbers are published here yet: they depend on your indexed documents and on labels that someone who knows the domain has checked. See `eval/run_eval.py` for the question format.

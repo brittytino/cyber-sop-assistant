@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+import logging
+import secrets
 from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
@@ -16,8 +18,16 @@ router = APIRouter()
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login")
 
-# JWT Config (Should be in env, using default for dev if missing)
-SECRET_KEY = "cyber_sop_secret_key_change_in_prod" 
+logger = logging.getLogger(__name__)
+
+# JWT signing key comes from the environment. Never ship a default: anyone who knows it can forge logins.
+SECRET_KEY = settings.JWT_SECRET_KEY
+if not SECRET_KEY:
+    SECRET_KEY = secrets.token_urlsafe(48)
+    logger.warning(
+        "JWT_SECRET_KEY is not set; using a random per-process secret. "
+        "Logins will be invalidated on every restart. Set JWT_SECRET_KEY in your .env."
+    )
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 300
 

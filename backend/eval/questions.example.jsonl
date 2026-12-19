@@ -1,0 +1,5 @@
+# FORMAT EXAMPLE ONLY. These lines show the schema; they are not a benchmark.
+# Copy this file to questions.jsonl and replace it with 30-50 real questions whose relevant sources
+# you have checked against your indexed documents (ideally labelled by someone who knows the domain).
+{"question": "Which number do I call to report an online financial fraud?", "relevant": {"sources": ["NCRP"], "keywords": ["1930"]}}
+{"question": "How do I block a stolen phone?", "relevant": {"sources": ["CEIR"], "keywords": ["CEIR"]}}

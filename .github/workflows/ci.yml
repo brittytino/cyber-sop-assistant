@@ -20,10 +20,18 @@ jobs:
       - run: npm run build
   backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Syntax check backend
-        run: python -m compileall -q backend/app
+          cache: pip
+      - name: Install test dependencies
+        run: pip install pytest httpx fastapi pydantic-settings sqlalchemy psycopg2-binary python-jose "passlib[argon2]" requests python-multipart
+      - name: Syntax check
+        run: python -m compileall -q app eval
+      - name: Unit tests
+        run: python -m pytest -q
