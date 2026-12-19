@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const NearbyPolice: React.FC = () => {
   const [stations, setStations] = useState<PoliceStation[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [, setLoading] = useState(false);
   const [city, setCity] = useState('');
   const [hasSearched, setHasSearched] = useState(false);
 

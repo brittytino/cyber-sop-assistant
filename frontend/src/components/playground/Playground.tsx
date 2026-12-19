@@ -3,7 +3,7 @@ import ScenarioControls from './ScenarioControls';
 import SimulationView from './SimulationView';
 import FeedbackCard from './FeedbackCard';
 import { playgroundAPI } from '../../api/client';
-import { Trophy, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { Trophy, ShieldCheck } from 'lucide-react';
 
 const Playground: React.FC = () => {
     // State
